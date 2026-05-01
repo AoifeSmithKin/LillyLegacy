@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilly Legacy — 365 Days of Purpose | Kinsale</title>
+  <meta name="description" content="365 motivational quotes reflecting Lilly values, culture, and mission. Built for the Lilly Kinsale site.">
+  <meta name="theme-color" content="#D31710">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'IBM Plex Sans',sans-serif;background:#FFFFFF}
+    #root{min-height:100vh}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #D31710;outline-offset:2px}
+    button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:999;padding:12px 24px;background:#D31710;color:white;font-size:14px;font-weight:600;text-decoration:none;border-radius:0 0 4px 0}
+    .skip-link:focus{position:fixed;left:0;top:0;width:auto;height:auto}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useCallback, useRef, useMemo } = React;
+
+const CATEGORIES = [
+  { id: "all", label: "All", icon: "✦" },
+  { id: "values", label: "Values & Integrity", icon: "🏛" },
+  { id: "quality", label: "Quality & Safety", icon: "🛡" },
+  { id: "innovation", label: "Innovation & Growth", icon: "🚀" },
+  { id: "people", label: "People & Team", icon: "🤝" },
+  { id: "operations", label: "Operations Excellence", icon: "⚙️" },
+  { id: "patient", label: "Patient Focus", icon: "❤️" },
+];
+
+const QUOTES = [
+// ══ VALUES & INTEGRITY (63) ══
+{t:"Take what you find here and make it better and better.",a:"Colonel Eli Lilly",r:"Founder, Eli Lilly and Company",c:"values",e:"founding"},
+{t:"Our name on every product is a promise — a promise of purity, of quality, and of trust.",a:"Colonel Eli Lilly",r:"Founder, Eli Lilly and Company",c:"values",e:"founding"},
+{t:"A medicine company is only as strong as the integrity of the people who make its medicines.",a:"Colonel Eli Lilly",r:"Founder, Eli Lilly and Company",c:"values",e:"founding"},
+{t:"We must earn trust every day. It cannot be inherited; it must be built, batch by batch.",a:"Colonel Eli Lilly",r:"Founder, Eli Lilly and Company",c:"values",e:"founding"},
+{t:"Let your work speak. When people see what we do and how we do it, they will know who we are.",a:"Colonel Eli Lilly",r:"Founder, Eli Lilly and Company",c:"values",e:"founding"},
+{t:"There is no shortcut to doing things right. Shortcuts cost lives in this business.",a:"Colonel Eli Lilly",r:"Founder, Eli Lilly and Company",c:"values",e:"founding"},
+{t:"A pharmacist's first duty is to the patient, not to the profit.",a:"Colonel Eli Lilly",r:"Founder, Eli Lilly and Company",c:"values",e:"founding"},
+{t:"I want this company to be known for doing things properly, or not at all.",a:"Colonel Eli Lilly",r:"Founder, Eli Lilly and Company",c:"values",e:"founding"},
+{t:"The quality of our products must never be compromised, for they bear our name and our reputation.",a:"J.K. Lilly Sr.",r:"Former President, Eli Lilly and Company",c:"values",e:"legacy"},
+{t:"A good name is more desirable than great riches. Guard it carefully in everything you make.",a:"J.K. Lilly Sr.",r:"Former President, Eli Lilly and Company",c:"values",e:"legacy"},
+{t:"The character of a company is the character of its people. Hire well, train well, and trust them.",a:"J.K. Lilly Sr.",r:"Former President, Eli Lilly and Company",c:"values",e:"legacy"},
+{t:"The test of a business is not how it behaves when things go well, but what it does when things go wrong.",a:"J.K. Lilly Sr.",r:"Former President, Eli Lilly and Company",c:"values",e:"legacy"},
+{t:"Invest in science, invest in people, and the returns will take care of themselves.",a:"J.K. Lilly Jr.",r:"Former Chairman, Eli Lilly and Company",c:"values",e:"legacy"},
+{t:"Philanthropy and profit are not opposites. A company that gives back builds the world it needs to succeed.",a:"J.K. Lilly Jr.",r:"Former Chairman, Eli Lilly and Company",c:"values",e:"legacy"},
+{t:"We exist for one reason: to make life better for people who need our medicines. Everything else follows from that.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"values",e:"modern"},
+{t:"Our values are not written on a wall — they are lived on the floor, every shift, every day.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"values",e:"modern"},
+{t:"In this company, doing the right thing is never the wrong decision.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"values",e:"modern"},
+{t:"Trust is earned in drops and lost in buckets. Every decision we make either fills or empties that bucket.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"values",e:"modern"},
+{t:"We will be judged not by the medicines we discover, but by the lives we improve and the trust we keep.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"values",e:"modern"},
+{t:"Our science may be complex, but our purpose is simple: help people live better lives.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"values",e:"modern"},
+{t:"Integrity is doing the right thing even when no one is watching — in every batch, every shipment, every decision.",a:"Lilly Value",r:"Core Company Principle",c:"values",e:"modern"},
+{t:"Respect for people is not a policy — it is how we show up every single day, in every interaction, on every shift.",a:"Lilly Value",r:"Core Company Principle",c:"values",e:"modern"},
+{t:"Excellence is our standard. Not perfection — but the relentless pursuit of getting better every day.",a:"Lilly Value",r:"Core Company Principle",c:"values",e:"modern"},
+{t:"Integrity, excellence, and respect for people — these three values are the DNA of everything we do.",a:"Lilly Value",r:"Core Company Principle",c:"values",e:"modern"},
+{t:"Our values do not bend to pressure, timelines, or convenience. They hold firm because patients depend on them.",a:"Lilly Value",r:"Core Company Principle",c:"values",e:"modern"},
+{t:"We are a medicine company. That is not just what we do — it is who we are.",a:"Lilly Purpose",r:"Company Mission",c:"values",e:"modern"},
+{t:"Unite caring with discovery to create medicines that make life better for people around the world.",a:"Lilly Mission Statement",r:"Company Mission",c:"values",e:"modern"},
+{t:"When you put your name on a product, you put your values into it. Make sure they are values you are proud of.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"values",e:"modern"},
+{t:"Ethics are not a constraint on business — they are the foundation of business that lasts.",a:"Lilly Compliance",r:"Ethics & Compliance",c:"values",e:"modern"},
+{t:"Compliance is the floor, not the ceiling. We aim far higher than what the rules require.",a:"Lilly Compliance",r:"Ethics & Compliance",c:"values",e:"modern"},
+{t:"Every decision has a patient on the other side of it. Let that guide you.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"values",e:"modern"},
+{t:"When in doubt, ask: would I be proud to see this decision on the front page? If not, choose differently.",a:"Lilly Ethics Principle",r:"Ethics & Compliance",c:"values",e:"modern"},
+{t:"A company of integrity does not have integrity some of the time. It is all or nothing.",a:"Lilly Value",r:"Core Company Principle",c:"values",e:"modern"},
+{t:"Our reputation was built over 145 years. It can be damaged in a single moment. Protect it fiercely.",a:"Lilly Heritage",r:"Company Culture",c:"values",e:"modern"},
+{t:"We hold ourselves to the highest standard — not because regulators demand it, but because patients deserve it.",a:"Lilly Quality Standard",r:"Quality & Compliance",c:"values",e:"modern"},
+{t:"Transparency is not vulnerability — it is strength. Share what you know, admit what you do not.",a:"Lilly Culture",r:"Company Culture",c:"values",e:"modern"},
+{t:"Our founder was a pharmacist, a soldier, and a man of principle. We carry that legacy forward every day.",a:"Lilly Heritage",r:"Company History",c:"values",e:"modern"},
+{t:"In Kinsale, our values are not imported from Indianapolis — they are lived and strengthened here, locally.",a:"Kinsale Culture",r:"Lilly Kinsale Site",c:"values",e:"kinsale"},
+{t:"Being part of Lilly is not a job — it is a responsibility. People are counting on us.",a:"Lilly Culture",r:"Company Culture",c:"values",e:"modern"},
+{t:"Do the right thing. Always. Even when it is hard. Especially when it is hard.",a:"Lilly Integrity Principle",r:"Core Company Principle",c:"values",e:"modern"},
+{t:"We compete fiercely in the marketplace but never at the expense of our principles.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"values",e:"modern"},
+{t:"How you do anything is how you do everything. Bring your best to every task, no matter how small.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"values",e:"kinsale"},
+{t:"Our values travel with our products. When a patient opens a box, they should feel our care.",a:"Lilly Manufacturing",r:"Global Operations",c:"values",e:"modern"},
+{t:"We do not cut corners. Corners are where mistakes hide.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"values",e:"modern"},
+{t:"Respect is given freely here. It is not earned by rank — it is owed to every person.",a:"Lilly Value",r:"Core Company Principle",c:"values",e:"modern"},
+{t:"Courage is a Lilly value in action — the courage to speak up, challenge, and improve.",a:"Lilly Culture",r:"Company Culture",c:"values",e:"modern"},
+{t:"If something does not feel right, say something. Your voice protects patients.",a:"Lilly Speak-Up Culture",r:"Ethics & Compliance",c:"values",e:"modern"},
+{t:"We measure success not just in what we achieve, but in how we achieve it.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"values",e:"modern"},
+{t:"From Indianapolis to Kinsale to the world — one set of values, one standard of excellence.",a:"Lilly Global Manufacturing",r:"Global Operations",c:"values",e:"kinsale"},
+{t:"Values are not tested in easy times. They are tested when the pressure is on and the deadline is tight.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"values",e:"modern"},
+{t:"Accountability is not about blame. It is about ownership — owning your role in something bigger.",a:"Lilly Culture",r:"Company Culture",c:"values",e:"modern"},
+{t:"Lilly was built on a simple idea: do things right, and the rest follows.",a:"Lilly Heritage",r:"Company History",c:"values",e:"founding"},
+{t:"Inclusion is not an initiative at Lilly — it is an expectation.",a:"Lilly DEI Commitment",r:"Diversity, Equity & Inclusion",c:"values",e:"modern"},
+{t:"We do not take shortcuts with people's health. Ever.",a:"Lilly Quality Standard",r:"Quality & Compliance",c:"values",e:"modern"},
+{t:"Character is what you do when the auditor is not watching. Be the same person, every time.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"values",e:"modern"},
+{t:"There is no version of success at Lilly that does not include integrity.",a:"Lilly Compliance",r:"Ethics & Compliance",c:"values",e:"modern"},
+{t:"Stand firm on values. Be flexible on everything else.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"values",e:"modern"},
+{t:"Kinsale does not just follow the Lilly standard — we help define it.",a:"Kinsale Culture",r:"Lilly Kinsale Site",c:"values",e:"kinsale"},
+{t:"Our heritage is not a museum piece. It is a living standard we uphold in everything we make.",a:"Lilly Heritage",r:"Company History",c:"values",e:"modern"},
+{t:"We are stewards of a legacy. That is a privilege, not a burden.",a:"Lilly Heritage",r:"Company History",c:"values",e:"modern"},
+{t:"Our founder believed that business should be a force for good. That belief lives on in us.",a:"Lilly Heritage",r:"Company History",c:"values",e:"modern"},
+{t:"The best companies are not built on products alone. They are built on principles.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"values",e:"modern"},
+{t:"The Lilly name is a bond with every patient. We honour that bond in every action.",a:"Lilly Heritage",r:"Company Culture",c:"values",e:"modern"},
+
+// ══ QUALITY & SAFETY (62) ══
+{t:"Every label checked, every temperature logged, every procedure followed — that is not bureaucracy, that is someone's life you are protecting.",a:"Kinsale Quality Culture",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"Good enough is never good enough when patients depend on us.",a:"Lilly Quality Standard",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"Safety is not a priority — priorities change. Safety is a value, and values do not.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"quality",e:"modern"},
+{t:"Behind every data point is a patient. Behind every SOP is a promise. We keep those promises.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"A near miss reported today is a life saved tomorrow. Speak up — your voice is our strongest safety net.",a:"Kinsale Safety Culture",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"Right first time is not just an aspiration — it is our standard.",a:"Lilly GMP Principle",r:"Good Manufacturing Practice",c:"quality",e:"modern"},
+{t:"Quality is not inspected into a product. It is built in by the people who care enough to get it right.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"Every deviation is not a failure — it is a gift. It tells us where to improve.",a:"Lilly Continuous Improvement",r:"Quality Systems",c:"quality",e:"modern"},
+{t:"A safe workplace is not a gift from management. It is a right of every employee and a responsibility of all.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"quality",e:"modern"},
+{t:"The SOP exists because someone, somewhere, learned a hard lesson so you do not have to.",a:"Lilly GMP Principle",r:"Good Manufacturing Practice",c:"quality",e:"modern"},
+{t:"If you see something, say something. In quality culture, silence is the most dangerous behaviour.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"We do not just meet regulatory standards. We set the bar that others follow.",a:"Lilly Quality Standard",r:"Quality & Compliance",c:"quality",e:"modern"},
+{t:"Document what you do. Do what you document. It is that simple and that important.",a:"Lilly GMP Principle",r:"Good Manufacturing Practice",c:"quality",e:"modern"},
+{t:"There is no such thing as an unimportant step in a quality process.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"Clean rooms keep patients safe. Clean habits keep clean rooms safe. It all starts with you.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"A CAPA closed is a lesson learned. A CAPA implemented is a patient protected.",a:"Lilly Quality Systems",r:"Quality Systems",c:"quality",e:"modern"},
+{t:"Zero incidents is not a target — it is a mindset. Every person goes home safe, every day.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"quality",e:"modern"},
+{t:"Quality is the bridge between our science and the patient. Without it, nothing else matters.",a:"Lilly Quality Standard",r:"Quality & Compliance",c:"quality",e:"modern"},
+{t:"The best time to catch an error is before it happens. That is what good procedures are for.",a:"Lilly GMP Principle",r:"Good Manufacturing Practice",c:"quality",e:"modern"},
+{t:"Safety observations are not complaints — they are contributions. Every one makes this site stronger.",a:"Kinsale Safety Culture",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"An engaged workforce is the best quality system money cannot buy.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"We train not because the regulators require it, but because patients require us to be excellent.",a:"Lilly Training & Development",r:"Quality & Compliance",c:"quality",e:"modern"},
+{t:"Every batch record tells a story. Make sure yours tells a story of care and precision.",a:"Lilly GMP Principle",r:"Good Manufacturing Practice",c:"quality",e:"modern"},
+{t:"PPE is not optional. It is the armour that keeps you safe to do the work that keeps patients safe.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"quality",e:"modern"},
+{t:"The cold chain does not care about excuses. Every minute counts, every degree matters.",a:"Kinsale Shipping Operations",r:"Lilly Kinsale Materials Management",c:"quality",e:"kinsale"},
+{t:"Validation is not paperwork. It is proof that we can be trusted to do this again and again, flawlessly.",a:"Lilly Quality Systems",r:"Quality Systems",c:"quality",e:"modern"},
+{t:"Data integrity is not a technical requirement. It is a moral one.",a:"Lilly Quality Standard",r:"Quality & Compliance",c:"quality",e:"modern"},
+{t:"Stop the line if something is wrong. The cost of stopping is always less than the cost of continuing.",a:"Lilly Manufacturing",r:"Global Operations",c:"quality",e:"modern"},
+{t:"If you would not sign your name to it, do not release it.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"A quality culture is not built by quality teams alone. It is built by everyone, every day.",a:"Lilly Quality Standard",r:"Quality & Compliance",c:"quality",e:"modern"},
+{t:"Investigations are not about finding someone to blame. They are about finding something to fix.",a:"Lilly Quality Systems",r:"Quality Systems",c:"quality",e:"modern"},
+{t:"Good documentation today prevents bad outcomes tomorrow.",a:"Lilly GMP Principle",r:"Good Manufacturing Practice",c:"quality",e:"modern"},
+{t:"Your safety is personal. Your family needs you home, whole, and well. We need you the same.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"quality",e:"modern"},
+{t:"In Kinsale, quality is personal. We make medicines here that could end up in our own hands, our own families.",a:"Kinsale Quality Culture",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"Continuous improvement means we are never finished. Good can always become better.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"quality",e:"modern"},
+{t:"Complacency is the enemy of quality. Stay curious. Stay vigilant. Stay sharp.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"Housekeeping is not a chore — it is the visible face of our quality culture.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"A strong safety culture does not happen by accident. It happens by design, practice, and leadership.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"quality",e:"modern"},
+{t:"Every alarm, every alert, every gauge reading is a conversation between the process and the operator. Listen.",a:"Lilly Manufacturing",r:"Global Operations",c:"quality",e:"modern"},
+{t:"Aseptic technique is not just a skill — it is a discipline, a mindset, and a duty.",a:"Lilly Manufacturing",r:"Global Operations",c:"quality",e:"modern"},
+{t:"Risk assessment before the task, not after the incident. Think before you act.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"quality",e:"modern"},
+{t:"Standard work is the foundation of reliable outcomes. Master the standard, then improve it.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"quality",e:"modern"},
+{t:"Calibration keeps us honest. If we cannot trust our instruments, we cannot trust our results.",a:"Lilly Quality Systems",r:"Quality Systems",c:"quality",e:"modern"},
+{t:"Audit readiness is not a scramble before the visit. It is how we operate every single day.",a:"Lilly Quality Standard",r:"Quality & Compliance",c:"quality",e:"modern"},
+{t:"Report hazards with the same urgency you would want someone to report a hazard that threatens you.",a:"Kinsale Safety Culture",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"Temperature excursions do not fix themselves. Time is tissue, and tissue is patients.",a:"Kinsale Shipping Operations",r:"Lilly Kinsale Materials Management",c:"quality",e:"kinsale"},
+{t:"A culture of quality means asking 'is this right?' before asking 'is this fast?'",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"Change control exists to protect us from the unintended consequences of good intentions.",a:"Lilly Quality Systems",r:"Quality Systems",c:"quality",e:"modern"},
+{t:"Quality is not a department. It is a habit.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"Safety walks are not inspections — they are conversations. Have real ones.",a:"Kinsale Safety Culture",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"Containment is the first response, root cause is the lasting one. Do both.",a:"Lilly Quality Systems",r:"Quality Systems",c:"quality",e:"modern"},
+{t:"We owe it to every patient to ensure that what leaves our site is exactly what was intended.",a:"Kinsale Quality Culture",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"Environmental stewardship is not separate from quality — it is quality applied to the world around us.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"quality",e:"modern"},
+{t:"Process controls are not chains. They are guard rails that keep us on the path to excellence.",a:"Lilly Quality Systems",r:"Quality Systems",c:"quality",e:"modern"},
+{t:"Every glove change, every gowning step, every hand wash — small actions, enormous consequences.",a:"Lilly Manufacturing",r:"Global Operations",c:"quality",e:"modern"},
+{t:"Permit to work is not red tape. It is a lifeline between planning and safe execution.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"quality",e:"modern"},
+{t:"Our quality management system is only as strong as the people who follow it with care and conviction.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"Trending is not just about charts. It is about reading the signals before they become problems.",a:"Lilly Quality Systems",r:"Quality Systems",c:"quality",e:"modern"},
+{t:"Ergonomics is not a luxury — it is how we protect the people who protect the product.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"quality",e:"modern"},
+{t:"When we share learnings from one site to another, we multiply our quality across the globe.",a:"Lilly Global Manufacturing",r:"Global Operations",c:"quality",e:"modern"},
+{t:"Every reject, every out-of-spec result — there is a root cause, and we will find it.",a:"Lilly Quality Systems",r:"Quality Systems",c:"quality",e:"modern"},
+
+// ══ INNOVATION & GROWTH (62) ══
+{t:"We are not just making medicines — we are pioneering new approaches to human health.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"innovation",e:"modern"},
+{t:"Innovation is in our DNA. Colonel Lilly brought science to medicine when others relied on folklore.",a:"Lilly Heritage",r:"Company History",c:"innovation",e:"founding"},
+{t:"The best way to predict the future is to create it. Every digital tool you build is innovation in action.",a:"Lilly Digital Transformation",r:"DigiApps / C4E Principle",c:"innovation",e:"modern"},
+{t:"Do not wait for permission to improve something. If you see a better way, champion it.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"innovation",e:"modern"},
+{t:"Learning is not a phase — it is a way of working.",a:"Lilly Learning Culture",r:"People & Development",c:"innovation",e:"modern"},
+{t:"Every Power App, every automated flow, every digital solution started with someone asking: what if there is a better way?",a:"Kinsale DigiApps",r:"Lilly Kinsale C4E Team",c:"innovation",e:"kinsale"},
+{t:"Fail fast, learn faster. The only real failure is not trying at all.",a:"Lilly Innovation Mindset",r:"Growth Culture",c:"innovation",e:"modern"},
+{t:"We are investing more in R&D than at any point in our history, because the science demands it and patients deserve it.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"innovation",e:"modern"},
+{t:"Science is our backbone. It is what separates hope from hype.",a:"Daniel Skovronsky",r:"Chief Scientific & Medical Officer, Eli Lilly",c:"innovation",e:"modern"},
+{t:"The molecules we discover today will define the treatments of tomorrow. We cannot afford to slow down.",a:"Daniel Skovronsky",r:"Chief Scientific & Medical Officer, Eli Lilly",c:"innovation",e:"modern"},
+{t:"Great science requires great courage — the courage to pursue ideas that others think impossible.",a:"Daniel Skovronsky",r:"Chief Scientific & Medical Officer, Eli Lilly",c:"innovation",e:"modern"},
+{t:"Data without insight is just noise. Turn data into decisions, and decisions into better outcomes.",a:"Lilly Digital Transformation",r:"Data & Analytics",c:"innovation",e:"modern"},
+{t:"Digital transformation is not about technology. It is about people finding smarter ways to do meaningful work.",a:"Lilly Digital Transformation",r:"DigiApps / C4E Principle",c:"innovation",e:"modern"},
+{t:"Automation does not replace people. It frees people to do the thinking and problem-solving that machines cannot.",a:"Lilly Digital Transformation",r:"DigiApps / C4E Principle",c:"innovation",e:"modern"},
+{t:"The next breakthrough might not come from a lab. It might come from an operator who sees the process differently.",a:"Lilly Innovation Mindset",r:"Growth Culture",c:"innovation",e:"modern"},
+{t:"Curiosity is the spark. Rigour is the engine. Together, they drive discovery.",a:"Lilly R&D",r:"Research & Development",c:"innovation",e:"modern"},
+{t:"We have always been a company that bets on science. That bet has never let us down.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"innovation",e:"modern"},
+{t:"A growth mindset means seeing every challenge as a chance to learn, not a reason to retreat.",a:"Lilly Learning Culture",r:"People & Development",c:"innovation",e:"modern"},
+{t:"We brought insulin to the world in 1923. That spirit of transforming lives through science still drives us.",a:"Lilly Heritage",r:"Company History",c:"innovation",e:"legacy"},
+{t:"The pipeline is our promise to future patients. Every R&D investment is an investment in lives not yet saved.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"innovation",e:"modern"},
+{t:"In Kinsale, we do not just adopt new technologies — we shape them, test them, and make them work for our site.",a:"Kinsale DigiApps",r:"Lilly Kinsale C4E Team",c:"innovation",e:"kinsale"},
+{t:"You do not have to be in R&D to innovate. Innovation is a mindset, not a department.",a:"Lilly Innovation Mindset",r:"Growth Culture",c:"innovation",e:"modern"},
+{t:"Yesterday's best practice is today's baseline. Keep raising it.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"innovation",e:"modern"},
+{t:"One hundred years ago, a child with diabetes had no hope. We changed that. What will we change next?",a:"Lilly Heritage",r:"Company History",c:"innovation",e:"legacy"},
+{t:"Upskilling is not a burden — it is an investment in your own future and the future of this site.",a:"Kinsale Learning & Development",r:"Lilly Kinsale Site",c:"innovation",e:"kinsale"},
+{t:"Ask questions. Challenge assumptions. The best ideas come from people who refuse to accept the status quo.",a:"Lilly Innovation Mindset",r:"Growth Culture",c:"innovation",e:"modern"},
+{t:"Speed without quality is reckless. Quality without speed is a missed opportunity. We need both.",a:"Lilly Manufacturing",r:"Global Operations",c:"innovation",e:"modern"},
+{t:"Every experiment that fails teaches us something. The only wasted experiment is one we learn nothing from.",a:"Lilly R&D",r:"Research & Development",c:"innovation",e:"modern"},
+{t:"Power BI, Power Apps, Power Automate — these are tools. You are the intelligence behind them.",a:"Kinsale DigiApps",r:"Lilly Kinsale C4E Team",c:"innovation",e:"kinsale"},
+{t:"Think big, start small, scale fast. That is how innovation becomes transformation.",a:"Lilly Digital Transformation",r:"DigiApps / C4E Principle",c:"innovation",e:"modern"},
+{t:"We embrace AI not to replace judgement, but to enhance it. The human is always in the loop.",a:"Lilly Digital Transformation",r:"Data & Analytics",c:"innovation",e:"modern"},
+{t:"Colonel Lilly was an innovator because he looked at the world and said: I can make this better. So can you.",a:"Lilly Heritage",r:"Company History",c:"innovation",e:"founding"},
+{t:"A single idea from the shop floor can be worth more than a hundred from the boardroom.",a:"Lilly Innovation Mindset",r:"Growth Culture",c:"innovation",e:"modern"},
+{t:"Cross-functional collaboration is how complex problems actually get solved.",a:"Lilly Culture",r:"Company Culture",c:"innovation",e:"modern"},
+{t:"Training is not time away from the job. Training is the job.",a:"Lilly Learning Culture",r:"People & Development",c:"innovation",e:"modern"},
+{t:"The best ideas do not come from sitting at a desk. They come from walking the floor and talking to people.",a:"Lilly Manufacturing",r:"Global Operations",c:"innovation",e:"modern"},
+{t:"We invest in people the same way we invest in molecules — with patience, commitment, and belief in their potential.",a:"Lilly People Strategy",r:"Human Resources",c:"innovation",e:"modern"},
+{t:"Be comfortable being uncomfortable. That is where growth lives.",a:"Lilly Learning Culture",r:"People & Development",c:"innovation",e:"modern"},
+{t:"Lilly has reinvented itself in every generation. This generation's reinvention belongs to you.",a:"Lilly Heritage",r:"Company History",c:"innovation",e:"modern"},
+{t:"Digitalisation is not a project — it is a permanent shift in how we work, think, and solve problems.",a:"Lilly Digital Transformation",r:"DigiApps / C4E Principle",c:"innovation",e:"modern"},
+{t:"Knowledge shared is knowledge multiplied. Teach what you know, and learn what you do not.",a:"Lilly Learning Culture",r:"People & Development",c:"innovation",e:"modern"},
+{t:"Kinsale's digital journey is not about keeping up. It is about leading the way.",a:"Kinsale DigiApps",r:"Lilly Kinsale C4E Team",c:"innovation",e:"kinsale"},
+{t:"We turned a century of insulin experience into a new era of care. That is sustained innovation.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"innovation",e:"modern"},
+{t:"Do not just digitise the old way of working. Reimagine the work itself.",a:"Lilly Digital Transformation",r:"DigiApps / C4E Principle",c:"innovation",e:"modern"},
+{t:"Small improvements, compounded daily, create revolutions.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"innovation",e:"modern"},
+{t:"The courage to try something new is the first ingredient of every breakthrough.",a:"Lilly Innovation Mindset",r:"Growth Culture",c:"innovation",e:"modern"},
+{t:"Prototyping is thinking out loud. Build it, test it, learn from it, make it better.",a:"Kinsale DigiApps",r:"Lilly Kinsale C4E Team",c:"innovation",e:"kinsale"},
+{t:"We were pioneers in insulin, pioneers in antibiotics. We will be pioneers in whatever comes next.",a:"Lilly Heritage",r:"Company History",c:"innovation",e:"legacy"},
+{t:"Innovation thrives where psychological safety exists. Make it safe to try, and people will astound you.",a:"Lilly Culture",r:"Company Culture",c:"innovation",e:"modern"},
+{t:"Your CPIM, your Power Platform cert, your next course — these are not boxes to tick. They are doors to open.",a:"Kinsale Learning & Development",r:"Lilly Kinsale Site",c:"innovation",e:"kinsale"},
+{t:"We are living in the most exciting era of pharmaceutical science. Be part of it.",a:"Daniel Skovronsky",r:"Chief Scientific & Medical Officer, Eli Lilly",c:"innovation",e:"modern"},
+{t:"If the answer was easy, someone would have found it already. Our job is to find the hard answers.",a:"Lilly R&D",r:"Research & Development",c:"innovation",e:"modern"},
+{t:"Agility is not about being careless — it is about being quick to learn and adapt with purpose.",a:"Lilly Digital Transformation",r:"DigiApps / C4E Principle",c:"innovation",e:"modern"},
+{t:"Benchmarking is useful. But the real goal is to set benchmarks others aspire to.",a:"Lilly Manufacturing",r:"Global Operations",c:"innovation",e:"modern"},
+{t:"Innovation at scale requires both the boldness to experiment and the discipline to execute.",a:"Lilly Manufacturing",r:"Global Operations",c:"innovation",e:"modern"},
+{t:"The person closest to the problem is usually closest to the solution. Empower them.",a:"Lilly Innovation Mindset",r:"Growth Culture",c:"innovation",e:"modern"},
+{t:"Every generation of Lilly scientists has pushed the boundary further. This generation will push it furthest.",a:"Lilly R&D",r:"Research & Development",c:"innovation",e:"modern"},
+{t:"Continuous learning is continuous earning — earning trust, earning capability, earning impact.",a:"Lilly Learning Culture",r:"People & Development",c:"innovation",e:"modern"},
+{t:"A connected site is an intelligent site. Data flows, insights follow, decisions improve.",a:"Kinsale DigiApps",r:"Lilly Kinsale C4E Team",c:"innovation",e:"kinsale"},
+{t:"We do not fear disruption. We drive it.",a:"Lilly Innovation Mindset",r:"Growth Culture",c:"innovation",e:"modern"},
+{t:"The future of manufacturing is not just automated — it is augmented by human ingenuity.",a:"Lilly Manufacturing",r:"Global Operations",c:"innovation",e:"modern"},
+{t:"Stretch goals are called stretch because they require you to grow. That is the point.",a:"Lilly Learning Culture",r:"People & Development",c:"innovation",e:"modern"},
+
+// ══ PEOPLE & TEAM (60) ══
+{t:"No one person makes a medicine. It takes thousands of hands, minds, and hearts working together.",a:"Lilly Manufacturing",r:"Global Operations",c:"people",e:"modern"},
+{t:"The strength of Kinsale is not in our equipment or our processes — it is in our people. Full stop.",a:"Kinsale Leadership",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"Mentorship is not about having all the answers. It is about walking alongside someone as they grow.",a:"Lilly Mentorship Programme",r:"People & Development",c:"people",e:"modern"},
+{t:"Diversity of thought is our competitive advantage. When everyone feels heard, the best ideas surface.",a:"Lilly DEI Commitment",r:"Diversity, Equity & Inclusion",c:"people",e:"modern"},
+{t:"Your job title does not define your impact. An operator who spots an issue — that is leadership.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"We do not just build careers here — we build each other up. That is the Kinsale way.",a:"Kinsale Team Culture",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"Leadership is not a title. It is a behaviour. Lead from where you are.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"people",e:"modern"},
+{t:"Great teams are built on trust. Trust is built on honesty, reliability, and showing up for each other.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"The best leader is the one who makes everyone around them better.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"people",e:"modern"},
+{t:"Listen more than you speak. The person closest to the work usually knows the most about it.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"people",e:"modern"},
+{t:"We want people who challenge us, not just agree with us. Constructive disagreement makes us stronger.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"Celebrate wins — big and small. Recognition fuels the energy that keeps teams moving forward.",a:"Lilly People Strategy",r:"Human Resources",c:"people",e:"modern"},
+{t:"A handover is not just paperwork. It is a trust transfer from one team to the next.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"Coaching is not fixing people. It is unlocking potential that is already there.",a:"Lilly People Strategy",r:"Human Resources",c:"people",e:"modern"},
+{t:"The night shift matters as much as the day shift. The warehouse matters as much as the lab. Every role.",a:"Lilly Manufacturing",r:"Global Operations",c:"people",e:"modern"},
+{t:"Feedback is a gift, even when it is wrapped in discomfort. Give it with care, receive it with grace.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"Inclusion means you do not just have a seat at the table — you have a voice that shapes decisions.",a:"Lilly DEI Commitment",r:"Diversity, Equity & Inclusion",c:"people",e:"modern"},
+{t:"We succeed together or not at all. There is no room for silos when patients are waiting.",a:"Lilly Manufacturing",r:"Global Operations",c:"people",e:"modern"},
+{t:"A new starter's fresh eyes are one of the most valuable assets on any site. Welcome their questions.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"Empathy is not soft. It is the hardest skill in leadership and the most important.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"people",e:"modern"},
+{t:"Cross-training is not about backup. It is about building well-rounded people and resilient teams.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"When someone on your team is struggling, the first response should be: how can I help?",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"We hire for character and train for skill. The right attitude cannot be taught.",a:"Lilly People Strategy",r:"Human Resources",c:"people",e:"modern"},
+{t:"Psychological safety is not about being comfortable. It is about being safe to be uncomfortable together.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"Wellbeing is not a perk — it is a priority. You cannot pour from an empty cup.",a:"Lilly EHS Principle",r:"Employee Wellbeing",c:"people",e:"modern"},
+{t:"Our ERGs are not side projects. They are engines of belonging and innovation.",a:"Lilly DEI Commitment",r:"Diversity, Equity & Inclusion",c:"people",e:"modern"},
+{t:"Behind every metric is a person doing the work. See the people, not just the numbers.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"people",e:"modern"},
+{t:"Shift handovers done well are the invisible glue that holds 24/7 operations together.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"The strength of a team is not its fastest member — it is the support between all members.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"Be the colleague you wish you had on your first day. Welcome, guide, and encourage.",a:"Kinsale Team Culture",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"A thank you costs nothing but means everything. Recognise the effort, not just the outcome.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"We bring our whole selves to work — our backgrounds, our perspectives, our stories.",a:"Lilly DEI Commitment",r:"Diversity, Equity & Inclusion",c:"people",e:"modern"},
+{t:"The best ideas in Kinsale do not come from one function. They come from conversations across the site.",a:"Kinsale Culture",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"Accountability without support is pressure. Support without accountability is chaos. Great teams have both.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"people",e:"modern"},
+{t:"Your development plan is not your manager's job. It is yours. Own it, drive it, live it.",a:"Lilly Learning Culture",r:"People & Development",c:"people",e:"modern"},
+{t:"Every generation of Lilly employees has made this company better than they found it.",a:"Lilly Heritage",r:"Company History",c:"people",e:"modern"},
+{t:"Conflict avoided is trust eroded. Address issues directly, respectfully, and early.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"The operator on the floor knows things the manager in the office cannot see. Respect that expertise.",a:"Lilly Manufacturing",r:"Global Operations",c:"people",e:"modern"},
+{t:"Team rituals matter — the daily huddle, the Friday shoutout, the shift debrief. They build connection.",a:"Kinsale Team Culture",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"You are never too senior to learn and never too junior to teach.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"In Lilly, we do not just fill roles. We build careers, develop leaders, and grow futures.",a:"Lilly People Strategy",r:"Human Resources",c:"people",e:"modern"},
+{t:"Allyship is active, not passive. Stand up, speak up, and show up for each other.",a:"Lilly DEI Commitment",r:"Diversity, Equity & Inclusion",c:"people",e:"modern"},
+{t:"The person who trained you once was also a beginner. Pass on what you know.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"Engagement is not a survey score. It is the energy you feel when a team believes in what they are doing.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"We are stronger because of our differences, not in spite of them.",a:"Lilly DEI Commitment",r:"Diversity, Equity & Inclusion",c:"people",e:"modern"},
+{t:"People do not leave companies. They leave cultures. Make ours worth staying for.",a:"Lilly People Strategy",r:"Human Resources",c:"people",e:"modern"},
+{t:"Every contractor, every visitor deserves the same respect and safety as every employee.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"people",e:"modern"},
+{t:"We grow leaders at every level because leadership is about behaviour, not hierarchy.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"people",e:"modern"},
+{t:"Onboarding done well is not a week of presentations. It is a first impression that lasts a career.",a:"Kinsale Team Culture",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"Succession planning is not about replacing people. It is about growing people so the team is always strong.",a:"Lilly People Strategy",r:"Human Resources",c:"people",e:"modern"},
+{t:"Take time to know the person behind the role. Teams that connect as people perform as champions.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"A good team meeting does not just share information — it builds alignment, trust, and momentum.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"people",e:"modern"},
+
+// ══ OPERATIONS EXCELLENCE (55) ══
+{t:"Operational excellence is not a destination — it is a discipline.",a:"Lilly Manufacturing",r:"Global Operations",c:"operations",e:"modern"},
+{t:"The cold chain does not care about excuses. Plan ahead, execute precisely.",a:"Kinsale Shipping Operations",r:"Lilly Kinsale Materials Management",c:"operations",e:"kinsale"},
+{t:"Standardise the work to free the mind. When the routine is reliable, your energy goes to real problem-solving.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"A clean workspace is a safe workspace. A safe workspace is a productive workspace.",a:"Lilly 5S Principle",r:"Workplace Organisation",c:"operations",e:"modern"},
+{t:"Supply chain is not a back-office function — it is the bridge between our science and the patient.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"The warehouse is not the end of the journey — it is the start of the patient's experience with our product.",a:"Kinsale Shipping Operations",r:"Lilly Kinsale Materials Management",c:"operations",e:"kinsale"},
+{t:"A well-run operation looks effortless. That effortlessness is the result of disciplined people following disciplined processes.",a:"Lilly Manufacturing",r:"Global Operations",c:"operations",e:"modern"},
+{t:"Inventory accuracy is not a nice-to-have. When a patient needs a medicine, it must be where we say it is.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"Visual management means the problem finds you before you have to find the problem.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"Every pallet placed correctly, every label aligned, every document complete — precision is the language of operations.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"operations",e:"kinsale"},
+{t:"Lean is not about doing more with less. It is about doing more of what matters.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"The Gemba is where the truth lives. Go to the floor, see the work, understand the reality.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"On-time delivery is not just a metric. It is a patient receiving treatment when they need it.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"Waste in any form — time, material, motion, or waiting — is an enemy of the patient.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"SAP is not just a system. It is the single source of truth for our operation. Respect it.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"operations",e:"kinsale"},
+{t:"Planned maintenance is an investment. Unplanned downtime is a cost. Choose wisely.",a:"Lilly Manufacturing",r:"Global Operations",c:"operations",e:"modern"},
+{t:"A well-executed shift change is invisible to the patient. That invisibility is the mark of professionalism.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"operations",e:"kinsale"},
+{t:"First in, first out is not just inventory policy — it is respect for the product and the patient.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"Dry ice, gel packs, temperature monitors — the unsexy details of cold chain are the heroic details of patient safety.",a:"Kinsale Shipping Operations",r:"Lilly Kinsale Materials Management",c:"operations",e:"kinsale"},
+{t:"A value stream map is an X-ray of your process. It shows what is healthy and what needs treatment.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"Reliability is not glamorous. But when a patient depends on your product, reliability is everything.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"Cycle time reduction is not about rushing. It is about removing delays that add no value.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"An efficient warehouse is a symphony — every movement intentional, every placement deliberate.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"operations",e:"kinsale"},
+{t:"Scheduling is the heartbeat of manufacturing. Get the rhythm right and everything flows.",a:"Lilly Manufacturing",r:"Global Operations",c:"operations",e:"modern"},
+{t:"Serialisation is not just compliance. It is our promise that what reaches the patient is genuine.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"The loading dock is the last touchpoint before the patient. Make it count.",a:"Kinsale Shipping Operations",r:"Lilly Kinsale Materials Management",c:"operations",e:"kinsale"},
+{t:"A Kaizen event is not a one-off. It is the starting gun for a culture of daily improvement.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"Global supply, local execution. Think network, act site.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"Material availability at the point of use, at the time of use — that is the goal of every warehouse operation.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"operations",e:"kinsale"},
+{t:"In GDP, every step is traceable. In Lilly, every step has a name behind it. Own yours.",a:"Lilly Supply Chain",r:"Good Distribution Practice",c:"operations",e:"modern"},
+{t:"Simplify. Standardise. Sustain. The three S's of operations that endure.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"We do not fight fires — we prevent them. That is the difference between reactive and excellent.",a:"Lilly Manufacturing",r:"Global Operations",c:"operations",e:"modern"},
+{t:"The right product, in the right quantity, at the right quality, at the right time. Four rights, zero excuses.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"OEE is not just a number. It tells the story of how well we used the time, the machine, and the opportunity.",a:"Lilly Manufacturing",r:"Global Operations",c:"operations",e:"modern"},
+{t:"Tier meetings are not bureaucracy. They are the nervous system of a site that operates with discipline.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"operations",e:"kinsale"},
+{t:"From raw material receipt to finished goods shipment — every link in our chain is a patient touchpoint.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"Map the process before you try to improve it. You cannot fix what you do not understand.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"Kinsale's location connects Lilly's science to patients across Europe and beyond.",a:"Kinsale Site",r:"Lilly Kinsale Site",c:"operations",e:"kinsale"},
+{t:"Variability is the enemy of reliability. Control the inputs and the outputs take care of themselves.",a:"Lilly Manufacturing",r:"Global Operations",c:"operations",e:"modern"},
+{t:"A label is a legal document, a patient instruction, and a quality promise — all in one small space.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"Root cause analysis is not a form to fill. It is a discipline of thinking that prevents recurrence.",a:"Lilly Quality Systems",r:"Quality Systems",c:"operations",e:"modern"},
+{t:"Capacity planning is the art of saying yes to tomorrow's demand by preparing today.",a:"Lilly Manufacturing",r:"Global Operations",c:"operations",e:"modern"},
+{t:"Batch release on time means planning three steps ahead. Excellence in operations is excellence in planning.",a:"Lilly Manufacturing",r:"Global Operations",c:"operations",e:"modern"},
+
+// ══ PATIENT FOCUS (60) ══
+{t:"Somewhere, right now, a patient is waiting for the medicine you are helping to make. That is not pressure — that is purpose.",a:"Lilly Patient Promise",r:"Company-wide Principle",c:"patient",e:"modern"},
+{t:"We do not ship boxes. We ship hope, relief, and second chances. Never forget what is inside.",a:"Kinsale Shipping Operations",r:"Lilly Kinsale Materials Management",c:"patient",e:"kinsale"},
+{t:"If you would not give it to your own family, do not ship it. That is the standard.",a:"Lilly Quality Culture",r:"Manufacturing Principle",c:"patient",e:"modern"},
+{t:"Every person who works here — from the lab to the loading dock — is part of the patient's care team.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"We measure our success not in revenue, but in the lives we help improve and the diseases we help defeat.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"patient",e:"modern"},
+{t:"Patients cannot see our faces, but they feel our care in every dose that arrives safely and on time.",a:"Kinsale Cold Chain Team",r:"Lilly Kinsale Site",c:"patient",e:"kinsale"},
+{t:"The patient is not an abstraction. They are a parent, a child, a friend. They are real.",a:"Lilly Patient Promise",r:"Company-wide Principle",c:"patient",e:"modern"},
+{t:"When you hold a vial, you hold a patient's hope. Handle it accordingly.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"We do not just treat diseases. We return people to the lives they love.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"patient",e:"modern"},
+{t:"Insulin changed the world in 1923. Every day since, we have been working to do it again.",a:"Lilly Heritage",r:"Company History",c:"patient",e:"legacy"},
+{t:"Access without affordability is not access at all. We must make our medicines reachable.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"patient",e:"modern"},
+{t:"A child with diabetes. A parent with cancer. A grandparent with Alzheimer's. That is who we work for.",a:"Lilly Patient Promise",r:"Company-wide Principle",c:"patient",e:"modern"},
+{t:"The moment a medicine reaches a patient, every minute of our work becomes meaningful.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"We do not make products for shelves. We make products for lives.",a:"Lilly Patient Promise",r:"Company-wide Principle",c:"patient",e:"modern"},
+{t:"Patient centricity is not a programme. It is a lens through which every decision must pass.",a:"Lilly Culture",r:"Company Culture",c:"patient",e:"modern"},
+{t:"When we say 'patients first,' we mean it literally. Before schedules, targets, or convenience.",a:"Lilly Patient Promise",r:"Company-wide Principle",c:"patient",e:"modern"},
+{t:"Kinsale exists so that patients across Europe and beyond can receive medicines that improve their lives.",a:"Kinsale Site",r:"Lilly Kinsale Site",c:"patient",e:"kinsale"},
+{t:"Every quality check, every safety test — you are standing between the product and a real human being.",a:"Lilly Quality Culture",r:"Manufacturing Principle",c:"patient",e:"modern"},
+{t:"The best patient stories start with someone who cared enough to get the details right. Be that someone.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"We are not in the business of making things. We are in the business of making things better — for patients.",a:"Lilly Purpose",r:"Company Mission",c:"patient",e:"modern"},
+{t:"Medicines do not heal by themselves. They heal because people like you made sure they were right.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"patient",e:"kinsale"},
+{t:"The urgency you feel when a shipment is time-critical — that urgency is a patient's reality, every day.",a:"Kinsale Shipping Operations",r:"Lilly Kinsale Materials Management",c:"patient",e:"kinsale"},
+{t:"Obesity, diabetes, Alzheimer's, cancer — these are not just therapeutic areas. They are chapters of human struggle.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"patient",e:"modern"},
+{t:"We owe patients more than hope. We owe them results, delivered reliably and responsibly.",a:"Lilly Patient Promise",r:"Company-wide Principle",c:"patient",e:"modern"},
+{t:"Behind every clinical trial number is a person who volunteered their body for science. Honour that courage.",a:"Lilly R&D",r:"Research & Development",c:"patient",e:"modern"},
+{t:"Patient voices should echo in every meeting room, every decision, every trade-off discussion.",a:"Lilly Culture",r:"Company Culture",c:"patient",e:"modern"},
+{t:"A medicine that sits in a warehouse does not help anyone. Speed of delivery is speed of healing.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"patient",e:"modern"},
+{t:"Our Alzheimer's research is not just science — it is a race against the clock for millions of families.",a:"Daniel Skovronsky",r:"Chief Scientific & Medical Officer, Eli Lilly",c:"patient",e:"modern"},
+{t:"Think of the patient who waited ten years for a new treatment. Do not make them wait one day longer.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"We will never stop searching for better treatments. Patients who need us tomorrow deserve the same dedication.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"patient",e:"modern"},
+{t:"Our cold chain is not about logistics. It is about maintaining the therapeutic promise all the way to the patient.",a:"Kinsale Cold Chain Team",r:"Lilly Kinsale Site",c:"patient",e:"kinsale"},
+{t:"Manufacturing medicines is personal. Somewhere out there, the next batch you make will change a life.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"The patient does not care about our org chart. They care that their medicine works.",a:"Lilly Culture",r:"Company Culture",c:"patient",e:"modern"},
+{t:"We were founded by a man who believed medicines should be reliable, effective, and available. That belief endures.",a:"Lilly Heritage",r:"Company History",c:"patient",e:"founding"},
+{t:"We do not rest on our laurels. The diseases we fight do not rest, and neither should we.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"patient",e:"modern"},
+{t:"When a mother thanks her child's doctor, part of that gratitude belongs to you — the unseen hands that made the medicine.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"Health equity means ensuring our medicines reach those who need them most.",a:"Lilly Social Impact",r:"Corporate Responsibility",c:"patient",e:"modern"},
+{t:"Our purpose does not change with the market. Patients needed us yesterday, they need us today, and they will need us tomorrow.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"patient",e:"modern"},
+{t:"In Kinsale, every product that leaves this site carries a piece of us — our standards, our care, our commitment.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"patient",e:"kinsale"},
+{t:"We are privileged to work in a company where your daily work directly improves human health.",a:"Lilly Culture",r:"Company Culture",c:"patient",e:"modern"},
+{t:"Patient stories remind us why the details matter. Every temperature reading, every yield check — for them.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"Lilly's greatest product is not a molecule. It is the trust patients place in what we make.",a:"Lilly Patient Promise",r:"Company-wide Principle",c:"patient",e:"modern"},
+{t:"We are in a race — not against competitors, but against disease. And we intend to win.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"patient",e:"modern"},
+{t:"From Kinsale to a clinic in Frankfurt, a hospital in São Paulo, a pharmacy in Tokyo — our work travels the globe to heal.",a:"Kinsale Site",r:"Lilly Kinsale Site",c:"patient",e:"kinsale"},
+{t:"What we do in these walls changes what happens in homes, hospitals, and lives around the world.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"The patient story is not a slide in a presentation. It is the reason the work exists.",a:"Lilly Culture",r:"Company Culture",c:"patient",e:"modern"},
+{t:"Compassion is the heartbeat of this company. Science is the mind. Together, they heal.",a:"Lilly Purpose",r:"Company Mission",c:"patient",e:"modern"},
+{t:"One medicine, one patient, one moment of relief — multiply that by millions, and that is Lilly's impact.",a:"Lilly Patient Promise",r:"Company-wide Principle",c:"patient",e:"modern"},
+{t:"Your shift today will matter to someone you will never meet. Let that be enough motivation.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"We make medicines that make life better. Seven words. A lifetime of purpose.",a:"Lilly Mission Statement",r:"Company Mission",c:"patient",e:"modern"},
+{t:"Every API gram, every excipient measure, every packaging step — the patient is the invisible witness to your care.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+{t:"At Lilly, the patient journey begins long before the prescription — it begins in our factories, our warehouses.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"patient",e:"modern"},
+{t:"When we talk about batch release, we should picture the pharmacy, the infusion centre, the bedside.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+
+{t:"The measure of our commitment is not what we say — it is what patients receive.",a:"Lilly Patient Promise",r:"Company-wide Principle",c:"patient",e:"modern"},
+{t:"Every temperature logger tells a story of vigilance. Write a good one.",a:"Kinsale Cold Chain Team",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"We build tomorrow's capabilities today. That is the discipline of sustained growth.",a:"David A. Ricks",r:"Chairman & CEO, Eli Lilly and Company",c:"innovation",e:"modern"},
+{t:"The warehouse floor is where promises become deliveries. Honour the promise.",a:"Kinsale Shipping Operations",r:"Lilly Kinsale Materials Management",c:"operations",e:"kinsale"},
+{t:"A diverse team is not a checkbox. It is a better team.",a:"Lilly DEI Commitment",r:"Diversity, Equity & Inclusion",c:"people",e:"modern"},
+{t:"Speak with data. Act with urgency. Reflect with honesty.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"values",e:"modern"},
+{t:"We are not just manufacturing. We are manufacturing trust.",a:"Lilly Manufacturing",r:"Global Operations",c:"quality",e:"modern"},
+{t:"Every improvement, no matter how small, is a step toward a better outcome for a patient.",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"operations",e:"modern"},
+{t:"The Lilly red is more than a colour. It is a signal of quality recognised worldwide.",a:"Lilly Heritage",r:"Company Culture",c:"values",e:"modern"},
+{t:"Resilience is not just bouncing back. It is bouncing forward, better than before.",a:"Lilly Culture",r:"Company Culture",c:"people",e:"modern"},
+{t:"Our GMP is not a burden we carry — it is a shield we hold for patients.",a:"Lilly GMP Principle",r:"Good Manufacturing Practice",c:"quality",e:"modern"},
+{t:"Collaboration is a muscle. The more you use it, the stronger your team becomes.",a:"Kinsale Team Culture",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"From molecule to market, every hand that touches the process shapes a patient's outcome.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"patient",e:"modern"},
+{t:"Lilly does not follow trends. We set them — in science, in manufacturing, in care.",a:"Lilly Innovation Mindset",r:"Growth Culture",c:"innovation",e:"modern"},
+{t:"Pride in your work is the first step to excellence in your work.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"values",e:"kinsale"},
+{t:"The most dangerous phrase in manufacturing is 'we have always done it this way.'",a:"Lilly Continuous Improvement",r:"Operational Excellence",c:"innovation",e:"modern"},
+{t:"When you master your craft, you elevate everyone around you.",a:"Lilly Manufacturing",r:"Global Operations",c:"people",e:"modern"},
+{t:"Environmental sustainability is not a corporate initiative. It is our responsibility to future generations.",a:"Lilly EHS Principle",r:"Environment, Health & Safety",c:"values",e:"modern"},
+{t:"A well-maintained logbook is worth a thousand explanations. Write it right, write it now.",a:"Lilly GMP Principle",r:"Good Manufacturing Practice",c:"quality",e:"modern"},
+{t:"We are all links in the same chain. When one link is strong, the whole chain holds.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"operations",e:"modern"},
+{t:"Courage at Lilly looks like raising a concern, proposing a new idea, or admitting a mistake.",a:"Lilly Culture",r:"Company Culture",c:"values",e:"modern"},
+{t:"Plan the work, work the plan. Discipline today delivers results tomorrow.",a:"Kinsale Operations",r:"Lilly Kinsale Site",c:"operations",e:"kinsale"},
+{t:"Patients trust us with their health. That trust is sacred and non-negotiable.",a:"Lilly Patient Promise",r:"Company-wide Principle",c:"patient",e:"modern"},
+{t:"Data-driven decisions beat gut feelings. But gut feelings still matter when the data is incomplete.",a:"Lilly Leadership Principle",r:"Leadership & Values",c:"innovation",e:"modern"},
+{t:"The difference between good and great is the attention you give to the last five percent.",a:"Lilly Quality Culture",r:"Manufacturing Excellence",c:"quality",e:"modern"},
+{t:"We do not just manage risk — we anticipate it, prepare for it, and learn from it.",a:"Lilly Manufacturing",r:"Global Operations",c:"operations",e:"modern"},
+{t:"A question asked is a problem prevented. Never be afraid to ask.",a:"Kinsale Safety Culture",r:"Lilly Kinsale Site",c:"quality",e:"kinsale"},
+{t:"Our supply chain is the patient's lifeline. Treat it with the gravity it deserves.",a:"Lilly Supply Chain",r:"Global Supply Operations",c:"patient",e:"modern"},
+{t:"Purpose gets you started. Discipline keeps you going. Together, they build something lasting.",a:"Lilly Culture",r:"Company Culture",c:"values",e:"modern"},
+{t:"In Kinsale, we are a small site with a global impact. Never underestimate what we contribute.",a:"Kinsale Culture",r:"Lilly Kinsale Site",c:"people",e:"kinsale"},
+{t:"The patient cannot wait for perfect. They need excellent, delivered reliably, starting today.",a:"Lilly Manufacturing",r:"Global Operations",c:"patient",e:"modern"},
+];
+
+const DIGIAPPS_EMAIL = "DigiApps@elililly.onmicrosoft.com";
+const digiMailto = (topic) => `mailto:${DIGIAPPS_EMAIL}?subject=${encodeURIComponent("LilQuotes: " + (topic || "General Enquiry"))}`;
+
+const copyToClipboard = (text) => {
+  return new Promise((resolve, reject) => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;left:-9999px;top:-9999px;opacity:0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject();
+    } catch (e) { reject(e); }
+  });
+};
+
+const getDayOfYear = () => {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  return Math.floor((now - start) / 86400000);
+};
+const formatDate = () => new Date().toLocaleDateString('en-IE', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+const BGPattern = ({ dark }) => (
+  <div style={{ position:"fixed",top:0,left:0,right:0,bottom:0,zIndex:0,overflow:"hidden",pointerEvents:"none" }}>
+    {[...Array(6)].map((_, i) => (
+      <div key={i} style={{
+        position:"absolute",borderRadius:"50%",border:`1px solid ${dark ? "rgba(211,23,16,0.04)" : "rgba(211,23,16,0.06)"}`,
+        animation:`floatOrb ${20+i*5}s ease-in-out infinite`,animationDelay:`${i*-3}s`,
+        width:`${120+i*80}px`,height:`${120+i*80}px`,left:`${10+i*15}%`,top:`${5+(i%3)*30}%`,
+      }} />
+    ))}
+  </div>
+);
+
+/* ===== POSTER VIEW ===== */
+const PosterView = ({ quote, onClose }) => {
+  if (!quote) return null;
+  const catLabel = CATEGORIES.find(x => x.id === quote.c)?.label || "";
+  const [status, setStatus] = useState("");
+  const [imgSrc, setImgSrc] = useState(null);
+
+  const wrapText = (ctx, text, x, y, maxW, lineH) => {
+    const words = text.split(" ");
+    let line = "", curY = y;
+    words.forEach(w => {
+      const test = line + w + " ";
+      if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line.trim(), x, curY); line = w + " "; curY += lineH; }
+      else line = test;
+    });
+    if (line.trim()) ctx.fillText(line.trim(), x, curY);
+    return curY + lineH;
+  };
+
+  const drawPoster = useCallback(() => {
+    const W = 1200, PAD = 80;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    const ctx = canvas.getContext("2d");
+    ctx.font = "italic 44px Georgia, serif";
+    const words = quote.t.split(" ");
+    let lines = 1, testLine = "";
+    words.forEach(w => { const t = testLine + w + " "; if (ctx.measureText(t).width > (W-PAD*2-20) && testLine) { lines++; testLine = w + " "; } else testLine = t; });
+    const quoteBlockH = lines * 62 + 40;
+    const H = 160 + 80 + quoteBlockH + 120 + 80 + 60;
+    canvas.height = H;
+
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#D31710"; ctx.fillRect(0, 0, W, 130);
+    ctx.font = "italic bold 52px Georgia, serif"; ctx.fillStyle = "#FFFFFF"; ctx.fillText("Lilly", PAD, 82);
+    ctx.font = "300 28px Helvetica, Arial, sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.fillText("LEGACY", PAD+120, 82);
+    ctx.font = "600 18px Helvetica, Arial, sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.65)"; ctx.textAlign = "right"; ctx.fillText("KINSALE", W-PAD, 78); ctx.textAlign = "left";
+    let yPos = 175;
+    ctx.font = "700 18px Helvetica, Arial, sans-serif"; ctx.fillStyle = "#D31710"; ctx.fillText("QUOTE OF THE DAY", PAD, yPos);
+    ctx.font = "400 18px Helvetica, Arial, sans-serif"; ctx.fillStyle = "#818C94"; ctx.textAlign = "right"; ctx.fillText(formatDate(), W-PAD, yPos); ctx.textAlign = "left";
+    yPos += 55; ctx.font = "italic 120px Georgia, serif"; ctx.fillStyle = "rgba(211,23,16,0.15)"; ctx.fillText("\u201C", PAD-8, yPos);
+    yPos += 30; ctx.font = "italic 44px Georgia, serif"; ctx.fillStyle = "#191919";
+    const endY = wrapText(ctx, quote.t, PAD+10, yPos, W-PAD*2-20, 62);
+    let dy = endY + 20; ctx.fillStyle = "#FFDAD4"; ctx.fillRect(PAD, dy, W-PAD*2, 3); dy += 30;
+    ctx.font = "bold 28px Helvetica, Arial, sans-serif"; ctx.fillStyle = "#191919"; ctx.fillText("\u2014 " + quote.a, PAD, dy); dy += 32;
+    ctx.font = "400 22px Helvetica, Arial, sans-serif"; ctx.fillStyle = "#818C94"; ctx.fillText(quote.r, PAD+24, dy); dy += 50;
+    ctx.fillStyle = "#FBF5F4"; ctx.fillRect(0, dy, W, 60); ctx.fillStyle = "#F9EEED"; ctx.fillRect(0, dy, W, 1);
+    ctx.font = "700 16px Helvetica, Arial, sans-serif"; ctx.fillStyle = "#501009"; ctx.fillText(catLabel.toUpperCase(), PAD, dy+37);
+    ctx.font = "400 15px Helvetica, Arial, sans-serif"; ctx.fillStyle = "#818C94"; ctx.textAlign = "right"; ctx.fillText("Day "+getDayOfYear()+" of 365", W-PAD, dy+37); ctx.textAlign = "left"; dy += 60;
+    ctx.font = "400 14px Helvetica, Arial, sans-serif"; ctx.fillStyle = "#FD9485"; ctx.textAlign = "center"; ctx.fillText("WE MAKE QUALITY MEDICINE & DATA \u00B7 CELEBRATING 150 YEARS", W/2, dy+35); ctx.textAlign = "left";
+    const finalH = dy + 55;
+    const fc = document.createElement("canvas"); fc.width = W; fc.height = finalH;
+    fc.getContext("2d").drawImage(canvas, 0, 0);
+    return fc;
+  }, [quote, catLabel]);
+
+  useEffect(() => { try { setImgSrc(drawPoster().toDataURL("image/png")); } catch(e) {} }, [drawPoster]);
+
+  const handleSave = () => {
+    try {
+      drawPoster().toBlob(blob => {
+        if (!blob) { setStatus("error"); return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = `Lilly-Legacy-Day-${getDayOfYear()}.png`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        setStatus("Saved! Open the PNG and press Ctrl+P to print."); setTimeout(() => setStatus(""), 5000);
+      }, "image/png");
+    } catch(e) { setStatus("error"); setTimeout(() => setStatus(""), 5000); }
+  };
+
+  const handleCopy = () => {
+    const text = `\u201C${quote.t}\u201D\n\n\u2014 ${quote.a}\n${quote.r}\n\nLilly Legacy \u00B7 Kinsale \u00B7 ${formatDate()}`;
+    copyToClipboard(text).then(() => { setStatus("Copied!"); setTimeout(() => setStatus(""), 2500); }).catch(() => setStatus("select"));
+  };
+
+  const quoteText = `\u201C${quote.t}\u201D\n\n\u2014 ${quote.a}\n${quote.r}\n\nLilly Legacy \u00B7 Kinsale \u00B7 ${formatDate()}`;
+
+  return (
+    <div style={{ position:"fixed",top:0,left:0,right:0,bottom:0,zIndex:200,background:"rgba(25,25,25,0.7)",display:"flex",alignItems:"center",justifyContent:"center",padding:"20px",overflow:"auto" }} onClick={onClose}>
+      <div onClick={e => e.stopPropagation()} style={{ width:"100%",maxWidth:"660px",background:"white",borderRadius:"4px",overflow:"hidden",boxShadow:"0 24px 80px rgba(0,0,0,0.3)" }}>
+        {imgSrc ? (
+          <div style={{ background:"#F3F7FA",padding:"24px",textAlign:"center" }}>
+            <img src={imgSrc} alt="Quote of the Day poster" style={{ width:"100%",maxWidth:"600px",borderRadius:"4px",boxShadow:"0 4px 20px rgba(0,0,0,0.1)" }} />
+          </div>
+        ) : (
+          <div style={{ padding:"40px" }}>
+            <div style={{ fontSize:"56px",lineHeight:"1",color:"#D31710",fontFamily:"'Playfair Display', serif",opacity:0.2 }}>{"\u201C"}</div>
+            <p style={{ fontSize:"22px",lineHeight:"1.6",fontFamily:"'Playfair Display', serif",fontStyle:"italic",color:"#191919",margin:"0 0 20px" }}>{quote.t}</p>
+            <div style={{ borderTop:"2px solid #FFDAD4",paddingTop:"14px" }}>
+              <div style={{ fontWeight:600,color:"#191919" }}>{"\u2014"} {quote.a}</div>
+              <div style={{ fontSize:"14px",color:"#818C94" }}>{quote.r}</div>
+            </div>
+          </div>
+        )}
+        {status === "select" && (
+          <div style={{ padding:"0 24px 12px" }}>
+            <div style={{ fontSize:"13px",color:"#818C94",marginBottom:"6px" }}>Select all text below and press <strong>Ctrl+C</strong>:</div>
+            <textarea readOnly value={quoteText} onFocus={e => e.target.select()} style={{ width:"100%",padding:"10px",fontSize:"13px",border:"1px solid #D8E4EC",borderRadius:"4px",fontFamily:"'IBM Plex Sans', sans-serif",resize:"none",height:"80px",color:"#191919",boxSizing:"border-box" }} />
+          </div>
+        )}
+        <div style={{ padding:"16px 24px 12px",display:"flex",gap:"10px",justifyContent:"flex-end",alignItems:"center",borderTop:"1px solid #D8E4EC",flexWrap:"wrap" }}>
+          {status && status !== "select" && status !== "error" && <span style={{ fontSize:"13px",color:"#00422C",fontWeight:500,marginRight:"auto" }}>{status}</span>}
+          {status === "error" && <span style={{ fontSize:"13px",color:"#818C94",marginRight:"auto" }}>Something went wrong. <a href={digiMailto("Poster Error")} style={{ color:"#D31710",fontWeight:500,textDecoration:"none" }}>Contact DigiApps</a></span>}
+          <button onClick={onClose} style={{ padding:"8px 20px",fontSize:"14px",border:"1px solid #D8E4EC",borderRadius:"4px",background:"white",color:"#818C94",cursor:"pointer",fontFamily:"'IBM Plex Sans', sans-serif" }}>Close</button>
+          <button onClick={handleCopy} style={{ padding:"8px 20px",fontSize:"14px",border:"1px solid #D8E4EC",borderRadius:"4px",background:"white",color:"#191919",cursor:"pointer",fontFamily:"'IBM Plex Sans', sans-serif",fontWeight:500 }}>{"\uD83D\uDCCB"} Copy Text</button>
+          <button onClick={handleSave} style={{ padding:"8px 24px",fontSize:"14px",border:"none",borderRadius:"4px",background:"#D31710",color:"white",cursor:"pointer",fontWeight:600,fontFamily:"'IBM Plex Sans', sans-serif" }}>{"\uD83D\uDDA8"} Save Poster</button>
+        </div>
+        <div style={{ padding:"0 24px 16px",textAlign:"center" }}>
+          <span style={{ fontSize:"13px",color:"#818C94" }}>Save as PNG, then press <strong>Ctrl+P</strong> to print. </span>
+          <a href={digiMailto("Poster Issue")} style={{ fontSize:"13px",color:"#D31710",textDecoration:"none",fontWeight:500 }}>Need help? Email DigiApps</a>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ===== SUBMIT FORM ===== */
+const SubmitForm = ({ onClose, onSubmit }) => {
+  const [form, setForm] = useState({ text:"", author:"", role:"", category:"values" });
+  const [submitted, setSubmitted] = useState(false);
+  const update = (k,v) => setForm(p => ({...p,[k]:v}));
+  const canSubmit = form.text.trim() && form.author.trim();
+  const is = { width:"100%",padding:"10px 14px",fontSize:"14px",border:"1px solid #D8E4EC",borderRadius:"4px",fontFamily:"'IBM Plex Sans', sans-serif",outline:"none",boxSizing:"border-box" };
+  const ls = { fontSize:"13px",fontWeight:600,color:"#191919",marginBottom:"4px",display:"block",textTransform:"uppercase",letterSpacing:"0.5px" };
+
+  return (
+    <div style={{ position:"fixed",top:0,left:0,right:0,bottom:0,zIndex:200,background:"rgba(25,25,25,0.7)",display:"flex",alignItems:"center",justifyContent:"center",padding:"20px" }} onClick={onClose}>
+      <div onClick={e => e.stopPropagation()} style={{ width:"100%",maxWidth:"500px",background:"white",borderRadius:"4px",overflow:"hidden",boxShadow:"0 24px 80px rgba(0,0,0,0.3)" }}>
+        <div style={{ background:"#D31710",padding:"20px 28px" }}>
+          <div style={{ color:"white",fontSize:"18px",fontWeight:600 }}>Submit a Quote</div>
+          <div style={{ color:"rgba(255,255,255,0.7)",fontSize:"14px",marginTop:"4px" }}>Share words that inspire you with the Kinsale team</div>
+        </div>
+        {submitted ? (
+          <div style={{ padding:"48px 28px",textAlign:"center" }}>
+            <div style={{ fontSize:"48px",marginBottom:"12px" }}>{"\u2713"}</div>
+            <div style={{ fontSize:"18px",fontWeight:600,color:"#00422C",marginBottom:"6px" }}>Thank you!</div>
+            <div style={{ fontSize:"14px",color:"#818C94",marginBottom:"8px" }}>Your quote has been added to the Lilly Legacy collection.</div>
+            <div style={{ fontSize:"13px",color:"#818C94",marginBottom:"24px" }}>Want it added permanently? <a href={digiMailto("Quote Submission")} style={{ color:"#D31710",textDecoration:"none",fontWeight:500 }}>Email DigiApps</a></div>
+            <button onClick={onClose} style={{ padding:"10px 28px",fontSize:"14px",border:"none",borderRadius:"4px",background:"#D31710",color:"white",cursor:"pointer",fontWeight:600,fontFamily:"'IBM Plex Sans', sans-serif" }}>Done</button>
+          </div>
+        ) : (
+          <div style={{ padding:"24px 28px" }}>
+            <div style={{ marginBottom:"16px" }}><label style={ls}>Quote *</label><textarea value={form.text} onChange={e => update("text",e.target.value)} rows={3} placeholder="Type the quote here..." style={{...is,resize:"vertical"}} /></div>
+            <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:"12px",marginBottom:"16px" }}>
+              <div><label style={ls}>Author / Source *</label><input value={form.author} onChange={e => update("author",e.target.value)} placeholder="e.g. Your Name" style={is} /></div>
+              <div><label style={ls}>Role / Title</label><input value={form.role} onChange={e => update("role",e.target.value)} placeholder="e.g. Shipping Operator" style={is} /></div>
+            </div>
+            <div style={{ marginBottom:"24px" }}><label style={ls}>Category</label>
+              <select value={form.category} onChange={e => update("category",e.target.value)} style={{...is,cursor:"pointer"}}>
+                {CATEGORIES.filter(c => c.id!=="all").map(c => <option key={c.id} value={c.id}>{c.icon} {c.label}</option>)}
+              </select>
+            </div>
+            <div style={{ display:"flex",gap:"10px",justifyContent:"flex-end" }}>
+              <button onClick={onClose} style={{ padding:"10px 20px",fontSize:"14px",border:"1px solid #D8E4EC",borderRadius:"4px",background:"white",color:"#818C94",cursor:"pointer",fontFamily:"'IBM Plex Sans', sans-serif" }}>Cancel</button>
+              <button onClick={() => { if(canSubmit){ onSubmit(form); setSubmitted(true); }}} style={{ padding:"10px 24px",fontSize:"14px",border:"none",borderRadius:"4px",background:canSubmit?"#D31710":"#D8E4EC",color:"white",cursor:canSubmit?"pointer":"not-allowed",fontWeight:600,fontFamily:"'IBM Plex Sans', sans-serif" }}>Submit Quote</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+/* ===== KIOSK MODE ===== */
+const KioskView = ({ onExit }) => {
+  const [idx, setIdx] = useState(getDayOfYear() % QUOTES.length);
+  const [fade, setFade] = useState(true);
+  useEffect(() => {
+    const iv = setInterval(() => { setFade(false); setTimeout(() => { setIdx(p => (p+1) % QUOTES.length); setFade(true); }, 800); }, 8000);
+    return () => clearInterval(iv);
+  }, []);
+  const q = QUOTES[idx];
+  const catLabel = CATEGORIES.find(x => x.id === q.c)?.label || "";
+  const eraMap = { founding:"Founding Era", legacy:"Legacy", modern:"Modern Lilly", kinsale:"Kinsale" };
+
+  return (
+    <div onClick={onExit} style={{ position:"fixed",top:0,left:0,right:0,bottom:0,zIndex:300,background:"#191919",cursor:"pointer",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",padding:"60px" }}>
+      <style>{`@keyframes kioskPulse{0%,100%{opacity:0.15}50%{opacity:0.25}}`}</style>
+      <div style={{ position:"absolute",top:"10%",left:"8%",width:"300px",height:"300px",borderRadius:"50%",border:"1px solid rgba(211,23,16,0.08)",animation:"kioskPulse 6s ease-in-out infinite" }} />
+      <div style={{ position:"absolute",bottom:"15%",right:"10%",width:"200px",height:"200px",borderRadius:"50%",border:"1px solid rgba(211,23,16,0.06)",animation:"kioskPulse 8s ease-in-out infinite 2s" }} />
+      <div style={{ position:"absolute",top:"32px",left:"48px",display:"flex",alignItems:"center",gap:"12px" }}>
+        <span style={{ color:"#D31710",fontWeight:700,fontSize:"32px",fontStyle:"italic",fontFamily:"'Playfair Display', serif" }}>Lilly</span>
+        <span style={{ color:"rgba(255,255,255,0.4)",fontWeight:300,fontSize:"20px",letterSpacing:"4px",textTransform:"uppercase" }}>Legacy</span>
+      </div>
+      <div style={{ position:"absolute",top:"40px",right:"48px",textAlign:"right" }}>
+        <div style={{ color:"rgba(255,255,255,0.3)",fontSize:"14px",letterSpacing:"2px",textTransform:"uppercase" }}>Kinsale {"\u00B7"} Quote of the Day</div>
+        <div style={{ color:"rgba(255,255,255,0.2)",fontSize:"13px",marginTop:"4px" }}>{formatDate()}</div>
+      </div>
+      <div style={{ maxWidth:"900px",textAlign:"center",transition:"opacity 0.8s ease",opacity:fade?1:0 }}>
+        <div style={{ display:"flex",justifyContent:"center",gap:"8px",marginBottom:"32px" }}>
+          <span style={{ background:"rgba(211,23,16,0.2)",color:"#FD9485",padding:"4px 14px",borderRadius:"4px",fontSize:"14px",fontWeight:600,textTransform:"uppercase",letterSpacing:"1.5px" }}>{eraMap[q.e]||"Lilly"}</span>
+          <span style={{ background:"rgba(255,255,255,0.08)",color:"rgba(255,255,255,0.5)",padding:"4px 14px",borderRadius:"4px",fontSize:"14px",fontWeight:500,textTransform:"uppercase",letterSpacing:"1.5px" }}>{catLabel}</span>
+        </div>
+        <div style={{ fontSize:"80px",lineHeight:"1",color:"#D31710",fontFamily:"'Playfair Display', serif",opacity:0.3,marginBottom:"-20px" }}>{"\u201C"}</div>
+        <blockquote style={{ fontSize:"36px",lineHeight:"1.5",color:"white",fontFamily:"'Playfair Display', serif",fontStyle:"italic",margin:"0 0 40px 0",padding:0,borderLeft:"none",fontWeight:400 }}>{q.t}</blockquote>
+        <div style={{ fontSize:"18px",fontWeight:600,color:"rgba(255,255,255,0.8)" }}>{"\u2014"} {q.a}</div>
+        <div style={{ fontSize:"14px",color:"rgba(255,255,255,0.4)",marginTop:"4px" }}>{q.r}</div>
+      </div>
+      <div style={{ position:"absolute",bottom:"28px",left:"0",right:"0",textAlign:"center" }}>
+        <span style={{ color:"rgba(255,255,255,0.15)",fontSize:"13px",letterSpacing:"2px",textTransform:"uppercase" }}>Tap anywhere to exit {"\u00B7"} Day {getDayOfYear()} of 365</span>
+      </div>
+    </div>
+  );
+};
+
+/* ===== MAIN APP ===== */
+function LillyInspire() {
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [currentIndex, setCurrentIndex] = useState(getDayOfYear() % QUOTES.length);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [favourites, setFavourites] = useState({});
+  const [autoplay, setAutoplay] = useState(false);
+  const [viewMode, setViewMode] = useState("spotlight");
+  const [showWelcome, setShowWelcome] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [showFavsOnly, setShowFavsOnly] = useState(false);
+  const [showPoster, setShowPoster] = useState(false);
+  const [showSubmit, setShowSubmit] = useState(false);
+  const [kioskMode, setKioskMode] = useState(false);
+  const [userQuotes, setUserQuotes] = useState([]);
+  const [dark, setDark] = useState(false);
+  const autoplayRef = useRef(null);
+
+  const T = useMemo(() => dark ? {
+    bg:"linear-gradient(170deg,#191919 0%,#1e1e1e 40%,#232323 100%)",
+    surface:"#252525",surfaceBorder:"#3a3a3a",surfaceShadow:"rgba(0,0,0,0.3)",
+    headerBg:"#1e1e1e",navBg:"#1e1e1e",
+    text:"#E8E8E8",textSec:"#999",textMuted:"#FD9485",
+    cardBg:"#2a2a2a",cardBorder:"#3a3a3a",
+    catBg:"#2a2a2a",catBorder:"#3a3a3a",catActiveBg:"#3d1210",catActiveText:"#FD9485",
+    inputBg:"#2a2a2a",inputBorder:"#3a3a3a",inputText:"#E8E8E8",
+    btnBg:"#2a2a2a",btnBorder:"#3a3a3a",btnText:"#999",
+    footerBorder:"#333",quoteText:"#F0F0F0",authorText:"#E0E0E0",
+    accentRed:"#D31710",tipBg:"rgba(42,42,42,0.7)",
+  } : {
+    bg:"linear-gradient(170deg,#FFFFFF 0%,#FBF5F4 40%,#F9EEED 100%)",
+    surface:"white",surfaceBorder:"#D8E4EC",surfaceShadow:"rgba(211,23,16,0.06)",
+    headerBg:"white",navBg:"white",
+    text:"#191919",textSec:"#818C94",textMuted:"#D31710",
+    cardBg:"white",cardBorder:"#D8E4EC",
+    catBg:"white",catBorder:"#D8E4EC",catActiveBg:"#FFDAD4",catActiveText:"#D31710",
+    inputBg:"white",inputBorder:"#D8E4EC",inputText:"#191919",
+    btnBg:"white",btnBorder:"#D8E4EC",btnText:"#818C94",
+    footerBorder:"#D8E4EC",quoteText:"#191919",authorText:"#191919",
+    accentRed:"#D31710",tipBg:"rgba(255,255,255,0.7)",
+  }, [dark]);
+
+  const allQuotes = useMemo(() => [...QUOTES, ...userQuotes], [userQuotes]);
+  const filteredQuotes = useMemo(() => {
+    let q = activeCategory === "all" ? allQuotes : allQuotes.filter(x => x.c === activeCategory);
+    if (searchTerm.trim()) { const s = searchTerm.toLowerCase(); q = q.filter(x => x.t.toLowerCase().includes(s) || x.a.toLowerCase().includes(s) || x.r.toLowerCase().includes(s)); }
+    if (showFavsOnly) q = q.filter(x => favourites[x.t]);
+    return q;
+  }, [activeCategory, searchTerm, showFavsOnly, favourites, allQuotes]);
+
+  const currentQuote = filteredQuotes[currentIndex % Math.max(filteredQuotes.length, 1)];
+
+  const navigate = useCallback(dir => {
+    if (!filteredQuotes.length) return;
+    setIsTransitioning(true);
+    setTimeout(() => { setCurrentIndex(p => { const len = filteredQuotes.length; return dir === "next" ? (p+1)%len : (p-1+len)%len; }); setIsTransitioning(false); }, 350);
+  }, [filteredQuotes.length]);
+
+  const randomQuote = useCallback(() => {
+    if (!filteredQuotes.length) return;
+    setIsTransitioning(true);
+    setTimeout(() => { setCurrentIndex(Math.floor(Math.random() * filteredQuotes.length)); setIsTransitioning(false); }, 350);
+  }, [filteredQuotes.length]);
+
+  useEffect(() => { setCurrentIndex(0); }, [activeCategory, searchTerm, showFavsOnly]);
+  useEffect(() => { if (autoplay) autoplayRef.current = setInterval(() => navigate("next"), 6000); return () => clearInterval(autoplayRef.current); }, [autoplay, navigate]);
+  useEffect(() => { if (showWelcome) { const tm = setTimeout(() => setShowWelcome(false), 2500); return () => clearTimeout(tm); } }, [showWelcome]);
+
+  const toggleFav = text => setFavourites(p => ({...p, [text]: !p[text]}));
+  const favCount = Object.values(favourites).filter(Boolean).length;
+  const handleSubmitQuote = form => { setUserQuotes(p => [...p, { t:form.text, a:form.author, r:form.role||"Lilly Kinsale Contributor", c:form.category, e:"kinsale" }]); };
+
+  const getCatColor = c => ({values:"#501009",quality:"#00422C",innovation:"#003A6C",people:"#D31710",operations:"#818C94",patient:"#D31710"}[c]||"#D31710");
+  const getEra = e => ({founding:{l:"Founding Era",bg:"#F9F0E0",c:"#501009"},legacy:{l:"Legacy",bg:"#F9EEED",c:"#501009"},modern:{l:"Modern Lilly",bg:"#F3F7FA",c:"#003A6C"},kinsale:{l:"Kinsale",bg:"#F0F8F6",c:"#00422C"}}[e]||{l:"Lilly",bg:"#F3F7FA",c:"#003A6C"});
+  const catCounts = useMemo(() => { const m = {}; CATEGORIES.forEach(cc => { m[cc.id] = cc.id==="all" ? allQuotes.length : allQuotes.filter(q => q.c===cc.id).length; }); return m; }, [allQuotes]);
+
+  if (kioskMode) return <KioskView onExit={() => setKioskMode(false)} />;
+
+  const btnS = { padding:"7px 14px",fontSize:"13px",fontWeight:500,borderRadius:"4px",cursor:"pointer",transition:"all 0.2s",fontFamily:"'IBM Plex Sans', sans-serif" };
+
+  return (
+    <div style={{ minHeight:"100vh",background:T.bg,fontFamily:"'IBM Plex Sans', sans-serif",position:"relative",transition:"background 0.4s" }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+        @keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(20px,-30px) scale(1.05)}50%{transform:translate(-10px,20px) scale(0.95)}75%{transform:translate(15px,10px) scale(1.02)}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeInScale{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
+        @keyframes slideDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes welcomeFade{0%{opacity:0;transform:scale(0.9)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.03)}}
+        @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+        .qc:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(211,23,16,0.12)}
+        .cb:hover{transform:translateY(-1px)}.nb:hover{background:#D31710!important;color:white!important}
+        .nb:active{transform:scale(0.95)}.fb:hover{transform:scale(1.15)}
+        .gc:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 14px 44px rgba(211,23,16,0.13)}
+        .tb:hover{background:#501009!important}
+        ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:${dark?"#1e1e1e":"#FBF5F4"}}::-webkit-scrollbar-thumb{background:#FD9485;border-radius:3px}
+        @media print{.no-print{display:none!important}body{margin:0;padding:0}}
+      `}</style>
+
+      <BGPattern dark={dark} />
+      {showPoster && <PosterView quote={currentQuote} onClose={() => setShowPoster(false)} />}
+      {showSubmit && <SubmitForm onClose={() => setShowSubmit(false)} onSubmit={handleSubmitQuote} />}
+
+      {showWelcome && (
+        <div style={{ position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(80,16,9,0.92)",zIndex:100,display:"flex",alignItems:"center",justifyContent:"center",animation:"welcomeFade 2.5s ease-in-out forwards" }}>
+          <div style={{ textAlign:"center",color:"white" }}>
+            <div style={{ fontSize:"48px",fontWeight:700,fontStyle:"italic",color:"#D31710",marginBottom:"10px",fontFamily:"'Playfair Display', serif" }}>Lilly</div>
+            <div style={{ fontSize:"26px",fontWeight:300,letterSpacing:"4px",textTransform:"uppercase",marginBottom:"6px" }}>Legacy</div>
+            <div style={{ fontSize:"14px",opacity:0.7,letterSpacing:"2px",textTransform:"uppercase" }}>Celebrating 150 Years {"\u2014"} Kinsale</div>
+          </div>
+        </div>
+      )}
+
+      {/* HEADER */}
+      <header className="no-print" style={{ position:"relative",zIndex:10,background:T.headerBg,borderBottom:"3px solid #D31710",padding:"14px 20px",animation:"slideDown 0.6s ease-out",transition:"background 0.4s" }}>
+        <div style={{ maxWidth:"1100px",margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"10px" }}>
+          <div style={{ display:"flex",alignItems:"center",gap:"14px" }}>
+            <span style={{ color:"#D31710",fontWeight:700,fontSize:"22px",fontStyle:"italic",fontFamily:"'Playfair Display', serif" }}>Lilly</span>
+            <span style={{ color:T.text,fontWeight:300,fontSize:"22px",letterSpacing:"2px",transition:"color 0.4s" }}>LEGACY</span>
+            <div style={{ height:"20px",width:"1px",background:T.surfaceBorder }} />
+            <span style={{ color:T.textSec,fontSize:"13px",letterSpacing:"1px",textTransform:"uppercase" }}>Kinsale {"\u00B7"} {allQuotes.length} Quotes</span>
+          </div>
+          <div style={{ display:"flex",alignItems:"center",gap:"8px",flexWrap:"wrap" }}>
+            <input aria-label="Search quotes" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} placeholder="Search quotes..." style={{ padding:"8px 14px",fontSize:"14px",border:`1px solid ${T.inputBorder}`,borderRadius:"4px",width:"160px",fontFamily:"'IBM Plex Sans', sans-serif",outline:"none",background:T.inputBg,color:T.inputText,transition:"all 0.4s" }} />
+            <div style={{ display:"flex",background:dark?"#2a2a2a":"#F3F7FA",borderRadius:"4px",overflow:"hidden",border:`1px solid ${T.btnBorder}` }}>
+              {["spotlight","gallery"].map(m => (
+                <button key={m} onClick={() => setViewMode(m)} style={{...btnS,border:"none",textTransform:"uppercase",letterSpacing:"1px",background:viewMode===m?"#D31710":"transparent",color:viewMode===m?"white":T.btnText}}>
+                  {m==="spotlight"?"\u2726 Focus":"\u25A6 Gallery"}
+                </button>
+              ))}
+            </div>
+            <button onClick={() => setAutoplay(!autoplay)} style={{...btnS,border:autoplay?"1px solid #D31710":`1px solid ${T.btnBorder}`,background:autoplay?"#D31710":T.btnBg,color:autoplay?"white":T.btnText}}>
+              {autoplay?"\u23F8 Pause":"\u25B6 Auto"}
+            </button>
+            <button className="tb" onClick={() => setKioskMode(true)} style={{...btnS,fontWeight:600,border:"none",background:dark?"#D31710":"#191919",color:"white",letterSpacing:"0.5px"}}>
+              {"\uD83D\uDCFA"} Kiosk
+            </button>
+            <button onClick={() => setShowSubmit(true)} style={{...btnS,fontWeight:600,border:"1px solid #00422C",background:T.btnBg,color:"#00422C"}}>
+              + Quote
+            </button>
+            <button onClick={() => setDark(!dark)} aria-label={dark?"Switch to light mode":"Switch to dark mode"} title={dark?"Light mode":"Dark mode"} style={{...btnS,fontSize:"16px",border:`1px solid ${T.btnBorder}`,background:T.btnBg,lineHeight:"1"}}>
+              {dark?"\u2600":"\u263D"}
+            </button>
+            {favCount > 0 && (
+              <button onClick={() => setShowFavsOnly(!showFavsOnly)} style={{...btnS,padding:"6px 14px",background:showFavsOnly?"#D31710":dark?"#3d1210":"#FFDAD4",color:showFavsOnly?"white":"#D31710",fontWeight:600,border:"none"}}>
+                {"\u2665"} {favCount}
+              </button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* CATEGORIES */}
+      <nav aria-label="Quote categories" className="no-print" style={{ position:"relative",zIndex:10,background:T.navBg,padding:"10px 20px",borderBottom:`1px solid ${T.surfaceBorder}`,animation:"slideDown 0.8s ease-out",transition:"all 0.4s" }}>
+        <div style={{ maxWidth:"1100px",margin:"0 auto",display:"flex",gap:"6px",flexWrap:"wrap",justifyContent:"center" }}>
+          {CATEGORIES.map(cat => (
+            <button key={cat.id} className="cb" onClick={() => { setActiveCategory(cat.id); setShowFavsOnly(false); }} style={{
+              padding:"8px 16px",borderRadius:"4px",border:activeCategory===cat.id?`2px solid ${T.accentRed}`:`1px solid ${T.catBorder}`,
+              background:activeCategory===cat.id?T.catActiveBg:T.catBg,color:activeCategory===cat.id?T.catActiveText:T.text,
+              fontSize:"14px",fontWeight:activeCategory===cat.id?600:400,cursor:"pointer",transition:"all 0.2s",
+              fontFamily:"'IBM Plex Sans', sans-serif",display:"flex",alignItems:"center",gap:"5px",
+            }}>
+              <span style={{fontSize:"14px"}}>{cat.icon}</span>{cat.label}
+              <span style={{ background:activeCategory===cat.id?"#D31710":dark?"#333":"#F3F7FA",color:activeCategory===cat.id?"white":T.textSec,borderRadius:"10px",padding:"2px 8px",fontSize:"12px",fontWeight:600 }}>{catCounts[cat.id]}</span>
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {/* MAIN */}
+      <main id="main-content" role="main" style={{ position:"relative",zIndex:10,maxWidth:"1100px",margin:"0 auto",padding:"28px 20px" }}>
+        {filteredQuotes.length === 0 ? (
+          <div style={{ textAlign:"center",padding:"60px 20px",color:T.textSec }}>
+            <div style={{ fontSize:"48px",marginBottom:"12px" }}>{"\uD83D\uDD0D"}</div>
+            <div style={{ fontSize:"16px" }}>No quotes match your search. Try different keywords.</div>
+            <div style={{ fontSize:"13px",color:T.textSec,marginTop:"12px" }}>Have a suggestion? <a href={digiMailto("Quote Suggestion")} style={{ color:"#D31710",textDecoration:"none",fontWeight:500 }}>Email DigiApps</a></div>
+          </div>
+        ) : viewMode === "spotlight" ? (
+          <div style={{ animation:"fadeInUp 0.5s ease-out" }}>
+            <div className="qc" style={{ background:T.cardBg,borderRadius:"4px",border:`1px solid ${T.cardBorder}`,boxShadow:`0 4px 24px ${T.surfaceShadow}`,overflow:"hidden",transition:"all 0.4s",opacity:isTransitioning?0:1,transform:isTransitioning?"translateY(12px) scale(0.98)":"translateY(0) scale(1)",maxWidth:"760px",margin:"0 auto" }}>
+              <div style={{ height:"4px",background:getCatColor(currentQuote?.c) }} />
+              <div style={{ padding:"44px 36px 32px" }}>
+                <div style={{ display:"flex",gap:"8px",marginBottom:"24px",flexWrap:"wrap" }}>
+                  {currentQuote && (() => { const era = getEra(currentQuote.e); return <span style={{ background:dark?"rgba(255,255,255,0.08)":era.bg,color:dark?"#FD9485":era.c,padding:"4px 12px",borderRadius:"4px",fontSize:"12px",fontWeight:600,textTransform:"uppercase",letterSpacing:"1px" }}>{era.l}</span>; })()}
+                  <span style={{ background:dark?"rgba(255,255,255,0.06)":"#F3F7FA",color:dark?"#86B3F2":"#003A6C",padding:"4px 12px",borderRadius:"4px",fontSize:"12px",fontWeight:500,textTransform:"uppercase",letterSpacing:"1px" }}>
+                    {CATEGORIES.find(x => x.id === currentQuote?.c)?.label}
+                  </span>
+                </div>
+                <div style={{ fontSize:"56px",lineHeight:"1",color:"#D31710",fontFamily:"'Playfair Display', serif",marginBottom:"-10px",opacity:0.25 }}>{"\u201C"}</div>
+                <blockquote style={{ fontSize:"24px",lineHeight:"1.6",color:T.quoteText,fontWeight:400,fontFamily:"'Playfair Display', serif",fontStyle:"italic",margin:"0 0 28px 0",padding:0,borderLeft:"none",transition:"color 0.4s" }}>
+                  {currentQuote?.t}
+                </blockquote>
+                <div style={{ display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"14px" }}>
+                  <div>
+                    <div style={{ fontSize:"17px",fontWeight:600,color:T.text,marginBottom:"2px",transition:"color 0.4s" }}>{"\u2014"} {currentQuote?.a}</div>
+                    <div style={{ fontSize:"14px",color:T.textSec }}>{currentQuote?.r}</div>
+                  </div>
+                  <div style={{ display:"flex",gap:"8px",alignItems:"center" }}>
+                    <button aria-label="Save quote as poster" onClick={() => setShowPoster(true)} title="Save poster" style={{ background:"none",border:`1px solid ${T.cardBorder}`,borderRadius:"4px",cursor:"pointer",padding:"6px 10px",fontSize:"16px",transition:"all 0.2s",color:T.textSec }}>{"\uD83D\uDDA8"}</button>
+                    <button className="fb" aria-label={favourites[currentQuote?.t]?"Remove from favourites":"Add to favourites"} onClick={() => currentQuote && toggleFav(currentQuote.t)} style={{ background:"none",border:"none",cursor:"pointer",fontSize:"26px",transition:"all 0.2s",color:favourites[currentQuote?.t]?"#D31710":T.cardBorder,animation:favourites[currentQuote?.t]?"pulse 0.4s ease":"none" }}>
+                      {favourites[currentQuote?.t]?"\u2665":"\u2661"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display:"flex",justifyContent:"center",alignItems:"center",gap:"14px",marginTop:"24px" }}>
+              <button className="nb" aria-label="Previous quote" onClick={() => navigate("prev")} style={{ width:"42px",height:"42px",borderRadius:"50%",border:"2px solid #D31710",background:T.cardBg,color:"#D31710",fontSize:"18px",cursor:"pointer",transition:"all 0.2s",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"'IBM Plex Sans', sans-serif" }}>{"\u2190"}</button>
+              <span style={{ fontSize:"14px",color:T.textSec,fontWeight:500,minWidth:"70px",textAlign:"center" }}>
+                {(currentIndex % filteredQuotes.length) + 1} / {filteredQuotes.length}
+              </span>
+              <button className="nb" aria-label="Next quote" onClick={() => navigate("next")} style={{ width:"42px",height:"42px",borderRadius:"50%",border:"2px solid #D31710",background:T.cardBg,color:"#D31710",fontSize:"18px",cursor:"pointer",transition:"all 0.2s",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"'IBM Plex Sans', sans-serif" }}>{"\u2192"}</button>
+              <div style={{ height:"20px",width:"1px",background:T.surfaceBorder,margin:"0 2px" }} />
+              <button className="nb" aria-label="Random quote" onClick={randomQuote} style={{ padding:"10px 22px",borderRadius:"4px",border:"2px solid #D31710",background:T.cardBg,color:"#D31710",fontSize:"14px",fontWeight:600,cursor:"pointer",transition:"all 0.2s",fontFamily:"'IBM Plex Sans', sans-serif",letterSpacing:"1px",textTransform:"uppercase" }}>{"\u2726"} Inspire Me</button>
+            </div>
+
+            <div style={{ maxWidth:"540px",margin:"28px auto 0",textAlign:"center",padding:"16px 20px",background:T.tipBg,borderRadius:"4px",border:`1px solid ${T.surfaceBorder}`,transition:"all 0.4s" }}>
+              <div style={{ fontSize:"13px",fontWeight:600,color:"#D31710",textTransform:"uppercase",letterSpacing:"2px",marginBottom:"4px" }}>Quote of the Day</div>
+              <div style={{ fontSize:"14px",color:T.textSec,lineHeight:"1.5" }}>
+                Day <strong>{getDayOfYear()}</strong> of 365. Use {"\uD83D\uDDA8"} to save today's poster, <strong>{"\uD83D\uDCFA"} Kiosk</strong> for a wall display, or <strong>+ Quote</strong> to submit your own.
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div style={{ display:"grid",gridTemplateColumns:"repeat(auto-fill, minmax(300px, 1fr))",gap:"16px",animation:"fadeInScale 0.4s ease-out" }}>
+            {filteredQuotes.map((q, i) => {
+              const era = getEra(q.e);
+              return (
+                <div key={i} className="gc" style={{ background:T.cardBg,borderRadius:"4px",border:`1px solid ${T.cardBorder}`,overflow:"hidden",transition:"all 0.3s",cursor:"default",animation:`fadeInUp 0.4s ease-out ${Math.min(i*0.03,0.6)}s both`,boxShadow:"0 2px 10px rgba(0,0,0,0.03)" }}>
+                  <div style={{ height:"3px",background:getCatColor(q.c) }} />
+                  <div style={{ padding:"20px 18px 16px" }}>
+                    <div style={{ display:"flex",gap:"5px",marginBottom:"12px" }}>
+                      <span style={{ background:dark?"rgba(255,255,255,0.08)":era.bg,color:dark?"#FD9485":era.c,padding:"3px 8px",borderRadius:"4px",fontSize:"11px",fontWeight:600,textTransform:"uppercase",letterSpacing:"0.5px" }}>{era.l}</span>
+                    </div>
+                    <div style={{ fontSize:"26px",color:"#D31710",fontFamily:"'Playfair Display', serif",lineHeight:"1",marginBottom:"-2px",opacity:0.2 }}>{"\u201C"}</div>
+                    <p style={{ fontSize:"15px",lineHeight:"1.55",color:T.quoteText,fontFamily:"'Playfair Display', serif",fontStyle:"italic",margin:"0 0 16px 0",transition:"color 0.4s" }}>{q.t}</p>
+                    <div style={{ display:"flex",justifyContent:"space-between",alignItems:"flex-end" }}>
+                      <div>
+                        <div style={{ fontSize:"13px",fontWeight:600,color:T.authorText,transition:"color 0.4s" }}>{"\u2014"} {q.a}</div>
+                        <div style={{ fontSize:"12px",color:T.textSec }}>{q.r}</div>
+                      </div>
+                      <button className="fb" aria-label="Toggle favourite" onClick={() => toggleFav(q.t)} style={{ background:"none",border:"none",cursor:"pointer",fontSize:"20px",transition:"all 0.2s",color:favourites[q.t]?"#D31710":T.cardBorder }}>
+                        {favourites[q.t]?"\u2665":"\u2661"}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </main>
+
+      <footer className="no-print" style={{ position:"relative",zIndex:10,textAlign:"center",padding:"28px 20px",borderTop:`1px solid ${T.footerBorder}`,marginTop:"20px",transition:"border-color 0.4s" }}>
+        <div style={{ fontSize:"12px",color:T.textSec,letterSpacing:"2px",textTransform:"uppercase",marginBottom:"3px" }}>Lilly Kinsale {"\u2014"} We Make Quality Medicine & Data</div>
+        <div style={{ fontSize:"13px",color:T.textSec,marginBottom:"6px",fontStyle:"italic",lineHeight:"1.5",maxWidth:"600px",marginLeft:"auto",marginRight:"auto" }}>Inspired by the celebration of Lilly's 150th Anniversary. Exceptional people doing exceptional things. Celebrating 150 years of innovation, impact, and a legacy that inspires our future.</div>
+        <div style={{ fontSize:"12px",color:T.textMuted,marginBottom:"8px" }}>{allQuotes.length} quotes {"\u00B7"} {CATEGORIES.length - 1} pillars {"\u00B7"} 365 days of inspiration</div>
+        <div style={{ fontSize:"13px" }}>
+          <a href={digiMailto("Feedback")} style={{ color:"#D31710",textDecoration:"none",fontWeight:500,letterSpacing:"0.5px" }}>
+            {"\u2709"} Report an issue or contact DigiApps
+          </a>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<LillyInspire />);
+  </script>
+</body>
+</html>
